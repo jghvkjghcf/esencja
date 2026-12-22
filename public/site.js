@@ -1,56 +1,61 @@
 const spiral = document.querySelector('.spiral')
 if (spiral) setupSpiral(spiral)
 
+const collage = document.querySelector('.collage img')
+if (collage && !collage.complete) {
+  collage.parentElement.classList.add('loading')
+  collage.addEventListener('load', () => collage.parentElement.classList.remove('loading'), { once: true })
+}
+
+if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+  const reveal = new IntersectionObserver(entries => {
+    for (const { target, isIntersecting, boundingClientRect } of entries) {
+      if (isIntersecting || boundingClientRect.top < 0) target.classList.replace('waiting', 'arrive')
+    }
+  })
+
+  // Replay only after scrolling well above the content, never while reading back up.
+  const reset = new IntersectionObserver(entries => {
+    for (const { target, boundingClientRect } of entries) {
+      if (boundingClientRect.top >= innerHeight + 80) target.classList.replace('arrive', 'waiting')
+    }
+  }, { rootMargin: '0px 0px 80px' })
+
+  const sections = document.querySelectorAll(`
+    .essence > .label, .essence h2, .essence .split > *,
+    .interactive .wheel svg, .wonder > *, .daily > div, .intro > *, .invitation > *,
+    .bio .section.split > *, .qualities, .sequence, .signature
+  `)
+  for (const section of sections) {
+    section.classList.add(section.getBoundingClientRect().top >= innerHeight ? 'waiting' : 'arrive')
+    reveal.observe(section)
+    reset.observe(section)
+  }
+}
+
 function setupSpiral(section) {
-  const panel = section.querySelector('.pinned')
   const steps = [...section.querySelectorAll('.wheel button')]
   const readings = section.querySelectorAll('article')
   const back = section.querySelector('.prev')
   const next = section.querySelector('.next')
-  const last = steps.length - 1
-  let active = -1
-  let distance = 0
+  let active = 0
 
   function show(index) {
-    if (active === index) return
     active = index
     steps.forEach((button, i) => {
       button.setAttribute('aria-pressed', i === index)
-      readings[i].classList.toggle('active', i === index)
+      readings[i].hidden = i !== index
     })
-    panel.style.setProperty('--angle', index * 60 + 'deg')
+    section.style.setProperty('--angle', index * 60 + 'deg')
     back.disabled = index === 0
-    next.disabled = index === last
+    next.disabled = index === steps.length - 1
   }
 
-  // Scroll position is the single source of truth for both wheel and button navigation.
-  function onScroll() {
-    if (!distance) return
-    const progress = -section.getBoundingClientRect().top / distance
-    show(Math.min(last, Math.max(0, Math.round(progress))))
-  }
-
-  function go(index) {
-    const top = window.scrollY + section.getBoundingClientRect().top
-    window.scrollTo({ top: top + index * distance, behavior: 'instant' })
-  }
-
-  function layout() {
-    section.classList.add('interactive')
-    const fits = innerWidth >= 900 && panel.scrollHeight <= innerHeight
-    section.classList.toggle('interactive', fits)
-    distance = fits ? innerHeight * .52 : 0
-    section.style.height = fits ? innerHeight + last * distance + 'px' : ''
-    onScroll()
-  }
-
-  steps.forEach((button, i) => button.addEventListener('click', () => go(i)))
-  back.addEventListener('click', () => go(active - 1))
-  next.addEventListener('click', () => go(active + 1))
-  window.addEventListener('scroll', onScroll, { passive: true })
-  window.addEventListener('resize', layout)
-  layout()
-  document.fonts.ready.then(layout)
+  steps.forEach((button, i) => button.addEventListener('click', () => show(i)))
+  back.addEventListener('click', () => show(active - 1))
+  next.addEventListener('click', () => show(active + 1))
+  section.classList.add('interactive')
+  show(0)
 }
 
 const thanks = document.querySelector('#kontakt dialog')

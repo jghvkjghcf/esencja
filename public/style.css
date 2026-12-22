@@ -107,15 +107,17 @@ nav a[aria-current] { text-decoration: underline var(--gold) 1px; text-underline
 .languages a { color: #747773 }
 .languages span, .languages a:hover { text-decoration: underline var(--gold) 1px; text-underline-offset: .5em }
 .hero {
+  --art-height: clamp(480px, 76svh, 920px);
   min-height: calc(100svh - var(--header));
   display: grid; grid-template-columns: 46% 54%; align-items: center;
+  grid-template-rows: minmax(var(--art-height), auto);
   padding: 1.5vh 0 6vh;
 }
-.hero > img {
+.collage {
+  position: relative; left: -2.85%;
   justify-self: center;
-  height: clamp(480px, 76svh, 920px);
-  max-width: 95%; object-fit: contain;
-  transform: translateX(-3%);
+  width: min(95%, var(--art-height) * 880 / 1324);
+  aspect-ratio: 880 / 1324;
 }
 .hero .label { display: flex; gap: 1.65em; align-items: center; margin-bottom: clamp(24px, 4vh, 54px) }
 .hero .label::before { content: ''; width: 4.2em; height: 1px; background: var(--gold) }
@@ -127,54 +129,58 @@ nav a[aria-current] { text-decoration: underline var(--gold) 1px; text-underline
 .essence h2 { max-width: 18em; margin-bottom: 1.2em }
 .essence img { aspect-ratio: 1/.96; object-position: center 72% }
 
-/* All stages stay readable in normal document flow until JS enables pinning. */
+/* Without JS the stages form a simple list. */
 .wheel, .controls { display: none }
-.pinned { padding-block: 4vh; text-align: center }
-.pinned > .label { margin-bottom: 1.3vh }
-.pinned h2 { margin-bottom: 4vh }
+.spiral-content { padding-block: 4vh 8vh; text-align: center }
+.spiral-content > .label { margin-bottom: 1.5vh }
+.spiral-content h2 { margin-bottom: 4vh }
 .spiral:not(.interactive) .split { display: block }
-.stages article { padding-block: 1.5rem }
-.interactive .pinned {
-  position: sticky; top: 0; height: 100svh;
-  display: flex; flex-direction: column; justify-content: center;
+.spiral:not(.interactive) article { padding-block: 1.5rem }
+.interactive .wheel {
+  display: block; position: relative; justify-self: center;
+  width: min(100%, 62vh, 590px); aspect-ratio: 1;
 }
-.wheel {
-  position: relative; display: block;
-  width: min(36vw, 60vh, 610px); aspect-ratio: 1;
-  justify-self: center;
-}
-.wheel svg { width: 100%; stroke: var(--gold); stroke-width: .8 }
-.wheel circle { opacity: .6 }
-.wheel g { transform-origin: center; transform: rotate(var(--angle)); transition: transform 1s ease }
-.wheel use { opacity: .48; stroke-width: .54 }
+.wheel svg { display: block; width: 100% }
+.shell { transform-origin: center; transform: rotate(var(--angle)); transition: transform .85s ease }
 .wheel button {
   position: absolute;
-  left: calc(50% + 43% * sin(var(--step) * 60deg));
-  top: calc(50% - 43% * cos(var(--step) * 60deg));
-  translate: -50% -50%;
-  border-radius: 50%;
-  width: 12%; min-width: 40px; aspect-ratio: 1;
+  left: calc(50% + 43.5% * sin(var(--step) * 60deg));
+  top: calc(50% - 43.5% * cos(var(--step) * 60deg));
+  translate: -50% -50%; border-radius: 50%;
+  width: 10.5%; min-width: 40px; aspect-ratio: 1;
   background: white; color: var(--green); border: var(--hairline);
   font-size: clamp(18px, 1.55vw, 28px); font-variant-numeric: lining-nums;
 }
 .wheel button:last-child {
-  left: 50%; top: 50%; width: 26%;
-  font-size: min(2vw, 3.2vh, 34px);
-  font-style: italic; border-color: transparent;
+  left: 50%; top: 50%; width: 25%;
+  font-size: min(1.95vw, 3.2vh, 32px); font-style: italic;
+  border-color: transparent; box-shadow: 0 0 12px 9px white;
 }
-.wheel button:hover { background: #f9f4f3 }
+.wheel button:hover { background: #faeee9 }
 .wheel [aria-pressed=true], .wheel [aria-pressed=true]:hover {
-  background: #927236; color: white; box-shadow: 0 0 0 8px #b799601f;
+  background: var(--green); color: white; border-color: var(--green);
+  box-shadow: 0 0 0 4px white, 0 0 0 5px #c9ab77;
 }
 .reading { text-align: left }
 .interactive .stages { display: grid }
-.interactive article { grid-area: 1 / 1; visibility: hidden; opacity: 0; transition: opacity .35s, visibility .35s }
-.interactive article.active { visibility: visible; opacity: 1; transition-delay: .22s }
+.interactive article { grid-area: 1 / 1 }
+.interactive article[hidden] { display: block; visibility: hidden }
 .interactive .label { margin-bottom: 1em }
 .interactive article p + p { margin: 0 }
 .interactive h3 { font-size: clamp(39px, 3.75vw, 68px) }
 .interactive .controls { display: flex; gap: 1rem; margin-top: 1em }
 .controls button:disabled { pointer-events: none; opacity: .36 }
+@media (prefers-reduced-motion: no-preference) {
+  .interactive article:not([hidden]) { animation: read .42s ease-out }
+  @keyframes read { from { opacity: .2; transform: translateY(8px) } }
+  .wheel svg.arrive { animation: turn 1.2s ease-out }
+  @keyframes turn { from { transform: rotate(-42deg) } }
+}
+@media (max-width: 899px) {
+  .interactive .split { grid-template-columns: 1fr }
+  .interactive .wheel { max-width: 400px }
+  .wheel button:last-child { font-size: min(5vw, 22px) }
+}
 .wonder { position: relative; height: max(100svh, 64vw); background: #243524; display: grid; align-items: center }
 .wonder img { position: absolute; inset: 0; height: 100% }
 .wonder::after { content: ''; position: absolute; inset: 0; background: linear-gradient(30deg, #102119dc, transparent 78%) }
@@ -232,16 +238,57 @@ footer { border-top: var(--hairline); padding-block: 2rem; letter-spacing: .09em
 
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth }
+  .hero .label::before { transform-origin: left; animation: extend .9s ease-out }
+  @keyframes extend { from { transform: scaleX(.15) } }
+
+  /* The two loose petals share the original WebP. Restore the intact image at rest. */
+  .collage { --fall: 1.4s; animation: unfold 1.1s cubic-bezier(.22,.65,.3,1) }
+  @keyframes unfold {
+    from { opacity: .35; transform: translateY(9px) scale(.975) }
+  }
+  .collage img { animation: separate var(--fall) }
+  @keyframes separate {
+    from, to { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 0 70%, 18% 70%, 18% 62.2%, 12% 62.2%, 12% 50.2%, 0 50.2%) }
+  }
+  .collage::before, .collage::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    background: url(images/esencja.webp) center / contain no-repeat;
+    clip-path: inset(50.2% 88% 42% 0);
+    transform-origin: 6% 53%;
+    opacity: 0; animation: drift var(--fall) backwards;
+    --start: translate(-10px, -24px) rotate(24deg);
+  }
+  .collage::after {
+    clip-path: inset(62.2% 82% 30% 0);
+    transform-origin: 12% 65%;
+    --start: translate(-6px, -32px) rotate(-23deg);
+    animation-duration: calc(var(--fall) - .14s); animation-delay: .14s;
+  }
+  @keyframes drift {
+    from { transform: var(--start); opacity: 0 }
+    55% { opacity: 1 }
+    to { opacity: 1; transform: none }
+  }
+  .collage.loading, .collage.loading img, .collage.loading::before, .collage.loading::after {
+    animation-play-state: paused;
+  }
+
+  .waiting:not(:focus-within) { opacity: .2; transform: translateY(30px) }
+  .wheel svg.waiting { transform: none }
+  .wonder img.waiting { opacity: .55; transform: none }
+  .arrive:not(:focus-within) {
+    transition: opacity .65s ease-in-out var(--delay, 0s),
+                transform .8s cubic-bezier(.2,.6,.25,1) var(--delay, 0s), color .3s;
+  }
+  .essence h2, .daily > div + div, .intro > div, .bio .section > div { --delay: .08s }
+  .essence img { --delay: .1s }
+  .essence .split > div { --delay: .14s }
+  :is(.essence, .intro) img.waiting { clip-path: inset(0 7%) }
+  :is(.essence, .intro) img.arrive { animation: open-frame .85s var(--delay, 0s) cubic-bezier(.25,.55,.25,1) backwards }
+  @keyframes open-frame { from { clip-path: inset(0 7% 0 7%) } to { clip-path: inset(0) } }
   details[open] article { animation: appear .5s both }
   @keyframes appear {
-    from { opacity: .1; transform: translateY(24px) }
-  }
-  @supports (animation-timeline: view()) {
-    .section:not(.daily) > div, .essence h2, .sequence, .signature, .wonder h2 {
-      animation: appear linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 36%;
-    }
+    from { opacity: .22; transform: translateY(18px) }
   }
 }
 @media (prefers-reduced-motion: reduce) {

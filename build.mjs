@@ -77,7 +77,9 @@ function landing(t, photo, about, tr, contactUrl) {
   const [practice, sameDay, start, discover] = t.practice
   return `
 <section class="hero wrap">
-  ${photo('esencja',tr('Twarz z muszlą, motylem i różowymi kwiatami','A face with a shell, a butterfly and pink blossoms'),true)}
+  <div class="collage">
+    ${photo('esencja',tr('Twarz z muszlą, motylem i różowymi kwiatami','A face with a shell, a butterfly and pink blossoms'),true)}
+  </div>
   <div>
     ${label(t.title)}
     <h1>${first}<br> ${second}<br> <em>${accent}</em></h1>
@@ -137,24 +139,35 @@ ${spiral(t, tr)}
 
 function spiral(t, tr) {
   const essence = tr('Esencja', 'Essence')
-  // Fine lines follow the spiral like the ridges of a shell.
-  const ridges = Array.from({length: 17}, (_, i) =>
-    `<use href="#ridge" transform="rotate(${i * 2} 200 200) scale(${1 - i * .009}) translate(${i * 2} ${i * 2})"/>`
+  // Each turn of the shell has 24 chambers and shrinks to 64% of its radius.
+  const chambers = Array.from({length: 63}, (_, i) =>
+    `<use href="#chamber" transform="rotate(${i * 15}) scale(${(.64 ** (i / 24)).toFixed(4)})"/>`
   ).join('')
   return `<section class="spiral" id="spirala">
-  <div class="pinned inset">
+  <div class="spiral-content inset">
     ${label(t.spiral[0])}
     <h2>${t.spiral[1]}</h2>
     <div class="split">
       <div class="wheel">
         <svg viewBox="0 0 400 400" fill="none" aria-hidden="true">
-          <circle cx="200" cy="200" r="172"/>
-          <g>
-            <path id="ridge" d="M200 28 C296 28 355 109 355 200 S277 340 200 340 S75 268 75 200 S141 90 200 90 S295 148 295 200 S245 280 200 280 S134 237 134 200 S168 146 200 146"/>
-            ${ridges}
+          <defs>
+            <linearGradient id="pearl" x1="0" x2="1" y1="0" y2=".16">
+              <stop stop-color="#d79c85" stop-opacity=".42"/>
+              <stop offset=".45" stop-color="#f6e1ca" stop-opacity=".16"/>
+              <stop offset="1" stop-color="#d4ae6e" stop-opacity=".4"/>
+            </linearGradient>
+            <g id="chamber" stroke="#b48b50">
+              <path d="M0 -150 Q19 -149 38.1 -142.2 C5 -126 39 -102 24.4 -91 Q12 -95 0 -96 C21 -102 -18 -134 0 -150Z" fill="url(#pearl)" stroke-width=".65"/>
+              <path d="M0 -150 C-18 -134 21 -102 0 -96" stroke-width="1.25"/>
+              <path d="M5 -150 C-12 -133 23 -102 3 -96 M13 -149 C-4 -132 27 -102 8 -95 M24 -147 C3 -130 32 -102 15 -94" stroke-width=".55" opacity=".62"/>
+            </g>
+          </defs>
+          <circle cx="200" cy="200" r="174" stroke="#d5c4a4" stroke-width=".8"/>
+          <g class="shell">
+            <g transform="translate(200 200) rotate(-35)">${chambers}</g>
           </g>
         </svg>
-        ${t.stages.map(([n, topic],i)=>`<button style="--step:${i}" aria-label="${i===6 ? n : n+' '+topic}">${i===6 ? essence : n}</button>`).join('\n')}
+        ${t.stages.map(([n, topic],i)=>`<button style="--step:${i}" aria-label="${i===6 ? essence : n+' '+topic}">${i===6 ? essence : n}</button>`).join('\n')}
       </div>
       <div class="reading">
         <div class="stages" aria-live="polite">
