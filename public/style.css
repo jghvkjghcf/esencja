@@ -1,0 +1,280 @@
+@font-face {
+  font-family: Cormorant;
+  src: url(fonts/latin-normal.woff2) format("woff2");
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: Cormorant;
+  src: url(fonts/latin-ext-normal.woff2) format("woff2");
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  unicode-range: U+0100-024F, U+1E00-1EFF;
+}
+@font-face {
+  font-family: Cormorant;
+  src: url(fonts/latin-italic.woff2) format("woff2");
+  font-style: italic;
+  font-weight: 300 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: Cormorant;
+  src: url(fonts/latin-ext-italic.woff2) format("woff2");
+  font-style: italic;
+  font-weight: 300 700;
+  font-display: swap;
+  unicode-range: U+0100-024F, U+1E00-1EFF;
+}
+
+:root {
+  --ink: #1c211e;
+  --green: #496552;
+  --gold: #b79960;
+  --hairline: 1px solid #d5c4a4;
+  --header: clamp(100px, 13vh, 156px);
+  --gap: min(8vw, 130px);
+}
+* { box-sizing: border-box }
+body, h1, h2, h3, p { margin: 0 }
+body {
+  color: var(--ink);
+  background: white;
+  font: 475 clamp(21px, 1.65vw, 27px)/1.44 Cormorant, 'Times New Roman', serif;
+  -webkit-font-smoothing: antialiased;
+}
+img { display: block; width: 100%; object-fit: cover }
+a { color: inherit; text-decoration: none }
+button, input, textarea {
+  color: inherit;
+  font: inherit;
+  border: none;
+  background: transparent;
+  padding: 0;
+}
+button, summary { cursor: pointer }
+:focus-visible { outline: 2px solid var(--green); outline-offset: 6px }
+h1, h2, h3, .lead { font-weight: 420; letter-spacing: -.033em; line-height: 1.06; text-wrap: balance }
+h2 { font-size: clamp(45px, 4.65vw, 88px); margin-bottom: .6em }
+h3 { font-size: clamp(35px, 3.2vw, 60px); margin-bottom: .52em }
+em { color: var(--green); font-weight: 450 }
+p + p { margin-top: .9em }
+.wrap { width: min(89%, 1770px); margin-inline: auto }
+.inset { width: min(80%, 1460px); margin-inline: auto }
+.split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); align-items: center }
+.section { padding-block: var(--gap); border-top: var(--hairline) }
+.label, .languages, footer, form > label {
+  font: 450 clamp(12px, .92vw, 16px)/1.5 'Helvetica Neue', Arial, sans-serif;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+.label { color: var(--green); margin-bottom: 2rem; letter-spacing: .21em }
+.lead { font-size: 1.48em; margin-top: 1.3em }
+.link, summary {
+  display: inline-flex; gap: .75em; align-items: center;
+  margin-top: 1.6em; padding-block: .25em; border-bottom: 1px solid var(--gold);
+}
+a, button, summary { transition: color .3s, border-color .3s, background-color .3s }
+a:hover, summary:hover, .link:hover { color: #955563 }
+.circle {
+  width: clamp(48px, 3.65vw, 66px);
+  aspect-ratio: 1;
+  display: inline-grid; place-items: center;
+  border: 1px solid var(--gold); border-radius: 50%;
+  color: var(--green);
+  transition: background-color .35s, color .35s;
+}
+.circle:hover, .invite:hover .circle { background: var(--green); color: white; border-color: var(--green) }
+.down { transform: rotate(90deg) }
+.up { transform: rotate(-90deg) }
+.prev { transform: rotate(180deg) }
+
+/* Navigation and opening spread */
+header, nav, .brand, .languages, .invite, footer { display: flex; align-items: center }
+header, footer { justify-content: space-between }
+header { height: var(--header) }
+.brand {
+  gap: .78em; font-weight: 500;
+  font-size: clamp(21px, 1.75vw, 34px);
+  letter-spacing: .085em; text-transform: uppercase;
+}
+.brand img { width: 2em; height: auto }
+nav { gap: clamp(32px, 3.3vw, 70px); font-size: clamp(20px, 1.55vw, 30px) }
+nav a[aria-current] { text-decoration: underline var(--gold) 1px; text-underline-offset: .4em }
+.languages { gap: 1.1em; padding-left: 2.6em; border-left: var(--hairline); letter-spacing: .08em }
+.languages a { color: #747773 }
+.languages span, .languages a:hover { text-decoration: underline var(--gold) 1px; text-underline-offset: .5em }
+.hero {
+  min-height: calc(100svh - var(--header));
+  display: grid; grid-template-columns: 46% 54%; align-items: center;
+  padding: 1.5vh 0 6vh;
+}
+.hero > img {
+  justify-self: center;
+  height: clamp(480px, 76svh, 920px);
+  max-width: 95%; object-fit: contain;
+  transform: translateX(-3%);
+}
+.hero .label { display: flex; gap: 1.65em; align-items: center; margin-bottom: clamp(24px, 4vh, 54px) }
+.hero .label::before { content: ''; width: 4.2em; height: 1px; background: var(--gold) }
+.hero h1 { font-size: min(4.44vw, 88px); text-wrap: initial; line-height: 1.045 }
+.hero h1 em { font-size: 1.13em }
+.hero h1 + p { font-size: min(1.95vw, 38px); margin-top: clamp(20px, 3.5vh, 52px); letter-spacing: -.015em }
+.invite { gap: 1em; font-style: italic; width: fit-content; margin-top: clamp(32px, 6vh, 88px) }
+
+.essence h2 { max-width: 18em; margin-bottom: 1.2em }
+.essence img { aspect-ratio: 1/.96; object-position: center 72% }
+
+/* All stages stay readable in normal document flow until JS enables pinning. */
+.wheel, .controls { display: none }
+.pinned { padding-block: 4vh; text-align: center }
+.pinned > .label { margin-bottom: 1.3vh }
+.pinned h2 { margin-bottom: 4vh }
+.spiral:not(.interactive) .split { display: block }
+.stages article { padding-block: 1.5rem }
+.interactive .pinned {
+  position: sticky; top: 0; height: 100svh;
+  display: flex; flex-direction: column; justify-content: center;
+}
+.wheel {
+  position: relative; display: block;
+  width: min(36vw, 60vh, 610px); aspect-ratio: 1;
+  justify-self: center;
+}
+.wheel svg { width: 100%; stroke: var(--gold); stroke-width: .8 }
+.wheel circle { opacity: .6 }
+.wheel g { transform-origin: center; transform: rotate(var(--angle)); transition: transform 1s ease }
+.wheel use { opacity: .48; stroke-width: .54 }
+.wheel button {
+  position: absolute;
+  left: calc(50% + 43% * sin(var(--step) * 60deg));
+  top: calc(50% - 43% * cos(var(--step) * 60deg));
+  translate: -50% -50%;
+  border-radius: 50%;
+  width: 12%; min-width: 40px; aspect-ratio: 1;
+  background: white; color: var(--green); border: var(--hairline);
+  font-size: clamp(18px, 1.55vw, 28px); font-variant-numeric: lining-nums;
+}
+.wheel button:last-child {
+  left: 50%; top: 50%; width: 26%;
+  font-size: min(2vw, 3.2vh, 34px);
+  font-style: italic; border-color: transparent;
+}
+.wheel button:hover { background: #f9f4f3 }
+.wheel [aria-pressed=true], .wheel [aria-pressed=true]:hover {
+  background: #927236; color: white; box-shadow: 0 0 0 8px #b799601f;
+}
+.reading { text-align: left }
+.interactive .stages { display: grid }
+.interactive article { grid-area: 1 / 1; visibility: hidden; opacity: 0; transition: opacity .35s, visibility .35s }
+.interactive article.active { visibility: visible; opacity: 1; transition-delay: .22s }
+.interactive .label { margin-bottom: 1em }
+.interactive article p + p { margin: 0 }
+.interactive h3 { font-size: clamp(39px, 3.75vw, 68px) }
+.interactive .controls { display: flex; gap: 1rem; margin-top: 1em }
+.controls button:disabled { pointer-events: none; opacity: .36 }
+.wonder { position: relative; height: max(100svh, 64vw); background: #243524; display: grid; align-items: center }
+.wonder img { position: absolute; inset: 0; height: 100% }
+.wonder::after { content: ''; position: absolute; inset: 0; background: linear-gradient(30deg, #102119dc, transparent 78%) }
+.wonder h2 { position: relative; align-self: end; z-index: 1; color: white; width: 48%; margin: 0 10% 12vh; font-size: min(5.3vw, 11vh); font-style: italic }
+
+/* The practice, invitation and contact */
+.daily { align-items: start; border: 0 }
+.daily > div:first-child { position: sticky; top: 4vh }
+@media (max-height: 640px) {
+  .daily > div:first-child { position: static }
+}
+.daily > div:first-child p + p { margin-top: .22em }
+.daily img { margin-top: 1.3em; height: min(23vw, 36vh); object-position: center }
+.daily h2 { font-size: min(3.9vw, 70px) }
+summary { display: flex; justify-content: space-between; list-style: none }
+summary::-webkit-details-marker { display: none }
+summary::after { content: '+'; color: var(--green); font-size: 1.4em }
+details[open] summary::after { content: '−' }
+details article { padding-block: 1.65em; border-bottom: var(--hairline) }
+details .label { margin-bottom: 1em }
+.intro img { aspect-ratio: 1 }
+.intro p { font-size: 1.23em }
+#kontakt h1 { font-size: min(4.05vw, 76px) }
+address { display: grid; justify-items: start; font-style: normal; gap: .45em; margin-top: 2em; color: var(--green) }
+address a { border-bottom: var(--hairline) }
+form { display: grid; justify-items: start }
+form > label { display: block; width: 100%; margin-top: 1.7em; color: var(--green) }
+input, textarea {
+  display: block; width: 100%;
+  border-radius: 0; border-bottom: var(--hairline);
+  resize: vertical; padding: .3em 0; color: var(--ink);
+  font: 475 clamp(20px, 1.5vw, 26px)/1.4 Cormorant, serif;
+}
+
+.signature { text-align: center; padding-bottom: var(--gap) }
+.signature p:not(.label) { text-align: center; text-wrap: balance; font-size: 1.58em; font-style: italic; color: var(--green); margin: 0 0 .45em }
+footer { border-top: var(--hairline); padding-block: 2rem; letter-spacing: .09em }
+
+/* Biography */
+.opening { padding-block: 3vh var(--gap) }
+.opening img { aspect-ratio: 2/3 }
+.bio h1 { font-size: min(4.5vw, 82px); margin-bottom: .65em }
+.bio p { white-space: pre-line }
+.bio .split { align-items: start }
+.creativity aside { order: 1 }
+.bio aside, .opening img { position: sticky; top: 6vh }
+.bio aside img { max-height: 62vh; width: 88% }
+.bio .section h2 { font-size: min(4.1vw, 77px) }
+.sequence { display: grid; grid-template-columns: repeat(6,1fr); gap: 5px }
+.sequence img { aspect-ratio: 2/3 }
+.qualities { text-align: center; border: 0 }
+.qualities p + p { margin-top: 0 }
+.qualities ul { list-style: none; margin-block: 1.6em; padding: 0; color: var(--green); font-size: 1.3em }
+.qualities li + li { margin-top: .28em }
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth }
+  details[open] article { animation: appear .5s both }
+  @keyframes appear {
+    from { opacity: .1; transform: translateY(24px) }
+  }
+  @supports (animation-timeline: view()) {
+    .section:not(.daily) > div, .essence h2, .sequence, .signature, .wonder h2 {
+      animation: appear linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 36%;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important }
+}
+
+
+p:not(.label) { text-align: justify; text-wrap: pretty; widows: 2; orphans: 2 }
+:is(.signature, .qualities) p { text-align-last: center }
+
+.invitation { display: flex; align-items: center; justify-content: space-between; padding-block: 5vw }
+.invitation div { max-width: 70% }
+.invitation p { font-size: 1.65em; line-height: 1.12; margin-bottom: .45em; text-align: left; text-wrap: balance }
+.invitation .link { margin: 0; font-size: 1.24em }
+#kontakt { padding-block: 6.5vh; align-items: center }
+#kontakt h1 { margin-bottom: 1.05em }
+
+.link svg { transition: transform .35s }
+.link:is(:hover, :focus-visible) svg { transform: translateX(6px) }
+input:focus, textarea:focus { outline: none; border-color: var(--green); box-shadow: 0 1px var(--green) }
+dialog {
+  width: min(660px, 85vw); padding: 3em 2em 2.4em; text-align: center;
+  border: none; color: var(--ink); background: white;
+}
+dialog::backdrop { background: #14251e55; backdrop-filter: blur(7px) }
+dialog svg { width: 3em; stroke: var(--gold); fill: none; margin-bottom: 1em }
+dialog h2 { font-size: 2em; margin-bottom: .4em }
+#kontakt dialog p { text-align: center }
+dialog button.link { margin-top: 1.3em; font-size: .9em }
+@media (prefers-reduced-motion: no-preference) {
+  dialog[open] { animation: appear .45s ease-out }
+  dialog[open]::backdrop { animation: veil .35s }
+  dialog[open] path { stroke-dasharray: 1; animation: draw 1.2s ease-out }
+  @keyframes draw { from { stroke-dashoffset: 1 } }
+  @keyframes veil { from { opacity: 0 } }
+}
