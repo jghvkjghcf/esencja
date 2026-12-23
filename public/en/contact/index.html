@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Contact — Beata Bartecka</title>
+  <title>Contact – Beata Bartecka</title>
   <meta name="description" content="It all begins with an encounter">
   <link rel="alternate" hreflang="pl" href="../../kontakt/index.html">
   <link rel="alternate" hreflang="en" href="../../en/contact/index.html">
@@ -30,31 +30,45 @@
     <p>If one of my experiences has moved you, if you have a question or feel we could create something together, please write to me.</p>
 <p>I am open to meeting, collaborating and exploring new creative spaces.</p>
     <address>
-      <a href="mailto:beatat@wr.onet.pl">beatat@wr.onet.pl</a>
-      <a target="_blank" rel="noopener noreferrer" href="https://www.instagram.com/beata_bartecka.art/">Instagram · @beata_bartecka.art</a>
-      <a target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/beata.bartecka.itd">Facebook · Beata Bartecka</a>
+      <a class="circle" href="mailto:beatat@wr.onet.pl" title="beatat@wr.onet.pl" aria-label="E-mail · beatat@wr.onet.pl">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="2" y="4.5" width="20" height="15" rx="2.5"/>
+          <path d="m3 6 9 7 9-7"/>
+        </svg>
+      </a>
+      <a class="circle" target="_blank" rel="noopener noreferrer" aria-label="Instagram · @beata_bartecka.art" title="Instagram · @beata_bartecka.art" href="https://www.instagram.com/beata_bartecka.art/">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/>
+          <circle cx="12" cy="12" r="4.5"/>
+          <circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/>
+        </svg>
+      </a>
+      <a class="circle" target="_blank" rel="noopener noreferrer" aria-label="Facebook · Beata Bartecka" title="Facebook · Beata Bartecka" href="https://www.facebook.com/beata.bartecka.itd">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="currentColor" stroke="none" d="M14 22v-9h3l.5-3.5H14V7c0-1 .4-1.6 1.8-1.6H18V2.2Q16.6 2 15 2c-3 0-5 1.8-5 5v2.5H7V13h3v9Z"/>
+        </svg>
+      </a>
     </address>
   </div>
-  <form method="dialog">
-    <h3>Write to me</h3>
-    <label>Name<input name="name" autocomplete="name" placeholder="Your name" required maxlength="100"></label>
-    <label>Email address<input type="email" name="email" autocomplete="email" placeholder="Your email address" required maxlength="254"></label>
-    <label>Message<textarea name="message" rows="3" placeholder="What would you like to share with me?" required maxlength="1500"></textarea></label>
-    <button class="link">Send message <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M2 12h19m-7-7 7 7-7 7"/></svg></button>
-  </form>
-  <dialog aria-labelledby="thanks">
-    <svg viewBox="0 0 80 80" aria-hidden="true">
-      <path pathLength="1" d="M75 40a35 35 0 1 1-35-35c27 0 37 43 7 53C22 66 8 30 35 23c18-5 25 22 7 23-10 1-9-12-2-10"/>
-    </svg>
-    <h2 id="thanks"><em>Thank you for your message.</em></h2>
-    <p>I’ll get back to you as soon as I can.</p>
-    <button class="link" autofocus>Close</button>
-  </dialog>
+  <div class="message">
+    <form method="dialog">
+      <h3>Write to me</h3>
+      <label>Name<input name="name" autocomplete="name" placeholder="Your name" required maxlength="100"></label>
+      <label>Email address<input type="email" name="email" autocomplete="email" placeholder="Your email address" required maxlength="254"></label>
+      <label>Message<textarea name="message" rows="3" placeholder="What would you like to share with me?" required maxlength="1500"></textarea></label>
+      <button class="link">Send message <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M2 12h19m-7-7 7 7-7 7"/></svg></button>
+    </form>
+    <section class="thanks" hidden tabindex="-1" aria-labelledby="thanks-title" aria-describedby="thanks-copy">
+      <span class="butterfly flyer" aria-hidden="true"></span>
+      <h2 id="thanks-title"><em>Thank you for your words.</em></h2>
+      <p id="thanks-copy">I’ll read them with care and write back as soon as I can.</p>
+    </section>
+  </div>
 </section>
 </main>
 <footer class="wrap">
   <span>© Beata Bartecka</span>
-  <a href="../../en/index.html">Return to Essence</a>
+  <a class="footer-title" href="../../en/index.html">Return to Essence</a>
   <a href="#top" class="circle up" aria-label="Back to top"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M2 12h19m-7-7 7 7-7 7"/></svg></a>
 </footer>
 </body>

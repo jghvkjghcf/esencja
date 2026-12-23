@@ -32,7 +32,7 @@ for (const lang of ['pl', 'en']) {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>${title} — Beata Bartecka</title>
+  <title>${title} – Beata Bartecka</title>
   <meta name="description" content="${isContact ? t.contact[0] : bio ? t.bio[0][2] : t.heading.join(' ') + ' ' + t.subtitle}">
   <link rel="alternate" hreflang="pl" href="${root}${pl}index.html">
   <link rel="alternate" hreflang="en" href="${root}${en}index.html">
@@ -56,7 +56,7 @@ ${bio ? biography(t, photo, contactUrl, contact, tr) : isContact ? contactSectio
 </main>
 <footer class="wrap">
   <span>© Beata Bartecka</span>
-  <a href="${home || '#top'}">${t.title}</a>
+  <a class="footer-title" href="${home || '#top'}">${t.title}</a>
   <a href="#top" class="circle up" aria-label="${tr('Wróć na górę','Back to top')}">${arrow}</a>
 </footer>
 </body>
@@ -79,6 +79,8 @@ function landing(t, photo, about, tr, contactUrl) {
 <section class="hero wrap">
   <div class="collage">
     ${photo('esencja',tr('Twarz z muszlą, motylem i różowymi kwiatami','A face with a shell, a butterfly and pink blossoms'),true)}
+    <span class="butterfly" aria-hidden="true"><i class="flyer"></i></span>
+    <span class="bee" aria-hidden="true"><i class="flyer"></i></span>
   </div>
   <div>
     ${label(t.title)}
@@ -124,7 +126,7 @@ ${spiral(t, tr)}
 </template>
 <template id="gallery"><h2>${tr('Galeria', 'Gallery')}</h2></template>
 <section class="intro split inset section">
-  ${photo('beata',tr('Beata Bartecka z aparatem','Beata Bartecka with her camera'))}
+  ${photo('pomiedzy')}
   <div>
     <h2>${t.about[0]}</h2>
     <p>${t.about[1]}</p>
@@ -178,7 +180,7 @@ function spiral(t, tr) {
         </div>
         <div class="controls">
           <button class="circle prev" aria-label="${tr('Poprzedni etap','Previous stage')}">${arrow}</button>
-          <button class="circle next" aria-label="${tr('Następny etap','Next stage')}">${arrow}</button>
+          <button class="circle next" data-restart="${tr('Od początku','Start again')}" aria-label="${tr('Następny etap','Next stage')}">${arrow}</button>
         </div>
       </div>
     </div>
@@ -194,32 +196,46 @@ function contactSection(t,tr) {
     <h1>${heading}</h1>
     ${paragraphs(copy)}
     <address>
-      <a href="mailto:beatat@wr.onet.pl">beatat@wr.onet.pl</a>
-      <a target="_blank" rel="noopener noreferrer" href="https://www.instagram.com/beata_bartecka.art/">Instagram · @beata_bartecka.art</a>
-      <a target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/beata.bartecka.itd">Facebook · Beata Bartecka</a>
+      <a class="circle" href="mailto:beatat@wr.onet.pl" title="beatat@wr.onet.pl" aria-label="E-mail · beatat@wr.onet.pl">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="2" y="4.5" width="20" height="15" rx="2.5"/>
+          <path d="m3 6 9 7 9-7"/>
+        </svg>
+      </a>
+      <a class="circle" target="_blank" rel="noopener noreferrer" aria-label="Instagram · @beata_bartecka.art" title="Instagram · @beata_bartecka.art" href="https://www.instagram.com/beata_bartecka.art/">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/>
+          <circle cx="12" cy="12" r="4.5"/>
+          <circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/>
+        </svg>
+      </a>
+      <a class="circle" target="_blank" rel="noopener noreferrer" aria-label="Facebook · Beata Bartecka" title="Facebook · Beata Bartecka" href="https://www.facebook.com/beata.bartecka.itd">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="currentColor" stroke="none" d="M14 22v-9h3l.5-3.5H14V7c0-1 .4-1.6 1.8-1.6H18V2.2Q16.6 2 15 2c-3 0-5 1.8-5 5v2.5H7V13h3v9Z"/>
+        </svg>
+      </a>
     </address>
   </div>
-  <form method="dialog">
-    <h3>${tr('Napisz do mnie','Write to me')}</h3>
-    <label>${tr('Imię','Name')}<input name="name" autocomplete="name" placeholder="${tr('Twoje imię','Your name')}" required maxlength="100"></label>
-    <label>${tr('Adres e-mail','Email address')}<input type="email" name="email" autocomplete="email" placeholder="${tr('Twój adres e-mail','Your email address')}" required maxlength="254"></label>
-    <label>${tr('Wiadomość','Message')}<textarea name="message" rows="3" placeholder="${tr('Co chciałabyś / chciałbyś mi przekazać?', 'What would you like to share with me?')}" required maxlength="1500"></textarea></label>
-    <button class="link">${tr('Wyślij wiadomość','Send message')} ${arrow}</button>
-  </form>
-  <dialog aria-labelledby="thanks">
-    <svg viewBox="0 0 80 80" aria-hidden="true">
-      <path pathLength="1" d="M75 40a35 35 0 1 1-35-35c27 0 37 43 7 53C22 66 8 30 35 23c18-5 25 22 7 23-10 1-9-12-2-10"/>
-    </svg>
-    <h2 id="thanks"><em>${tr('Dziękuję za wiadomość.','Thank you for your message.')}</em></h2>
-    <p>${tr('Postaram się odpowiedzieć jak najszybciej.', 'I’ll get back to you as soon as I can.')}</p>
-    <button class="link" autofocus>${tr('Zamknij','Close')}</button>
-  </dialog>
+  <div class="message">
+    <form method="dialog">
+      <h3>${tr('Napisz do mnie','Write to me')}</h3>
+      <label>${tr('Imię','Name')}<input name="name" autocomplete="name" placeholder="${tr('Twoje imię','Your name')}" required maxlength="100"></label>
+      <label>${tr('Adres e-mail','Email address')}<input type="email" name="email" autocomplete="email" placeholder="${tr('Twój adres e-mail','Your email address')}" required maxlength="254"></label>
+      <label>${tr('Wiadomość','Message')}<textarea name="message" rows="3" placeholder="${tr('Co chciałabyś / chciałbyś mi przekazać?', 'What would you like to share with me?')}" required maxlength="1500"></textarea></label>
+      <button class="link">${tr('Wyślij wiadomość','Send message')} ${arrow}</button>
+    </form>
+    <section class="thanks" hidden tabindex="-1" aria-labelledby="thanks-title" aria-describedby="thanks-copy">
+      <span class="butterfly flyer" aria-hidden="true"></span>
+      <h2 id="thanks-title"><em>${t.thanks[0]}</em></h2>
+      <p id="thanks-copy">${t.thanks[1]}</p>
+    </section>
+  </div>
 </section>`
 }
 
 function biography(t, photo, contactUrl, contact, tr) {
   const [[about, title, ...intro], [path, ...story], [creativity,...art],
-         [space, ...qualities], [compose, ...work], [essence,...returning], signature] = t.bio
+         [space, ...qualities], [compose, principles, ...work], [essence,...returning], signature] = t.bio
   return `<article class="bio inset">
   <section class="split opening">
     <div>
@@ -227,10 +243,10 @@ function biography(t, photo, contactUrl, contact, tr) {
       <h1>${title}</h1>
       ${paragraphs(intro)}
     </div>
-    ${photo('portret','Beata Bartecka',true)}
+    ${photo('ogrod',tr('Beata Bartecka w ogrodzie','Beata Bartecka in the garden'),true)}
   </section>
   <section class="split section">
-    <aside><h2>${path}</h2>${photo('ruch')}</aside>
+    <aside><h2>${path}</h2>${photo('beata',tr('Beata Bartecka z aparatem','Beata Bartecka with her camera'))}</aside>
     <div>${paragraphs(story)}</div>
   </section>
   <section class="split section creativity">
@@ -243,12 +259,19 @@ function biography(t, photo, contactUrl, contact, tr) {
   <section class="qualities section">
     <h2>${space}</h2>
     ${paragraphs(qualities.slice(0,2))}
-    <ul>${qualities.slice(2,-1).map(q=>`<li>${q}</li>`).join('')}</ul>
+    <ul>${qualities.slice(2,-1).map(pair => {
+      const [left, join, right] = pair.split(/ (ze?|and) /)
+      return `<li><span>${left}</span> <span>${join}</span> <span>${right}</span></li>`
+    }).join('\n')}</ul>
     <p><em>${qualities.at(-1)}</em></p>
+    ${photo('konik')}
   </section>
   <section class="split section">
-    <aside><h2>${compose}</h2>${photo('ogrod')}</aside>
-    <div>${paragraphs(work)}</div>
+    <aside><h2>${compose}</h2>${photo('portret','Beata Bartecka')}</aside>
+    <div>
+      <p class="principles">${principles}</p>
+      ${paragraphs(work)}
+    </div>
   </section>
   <section class="split section">
     <aside><h2><em>${essence}</em></h2></aside>

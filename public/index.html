@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Powrót do Esencji — Beata Bartecka</title>
+  <title>Powrót do Esencji – Beata Bartecka</title>
   <meta name="description" content="Komponuję doświadczenia, w których możesz poczuć siebie. Na styku ciała, percepcji, natury i sztuki.">
   <link rel="alternate" hreflang="pl" href="index.html">
   <link rel="alternate" hreflang="en" href="en/index.html">
@@ -27,6 +27,8 @@
 <section class="hero wrap">
   <div class="collage">
     <img src="images/esencja.webp" alt="Twarz z muszlą, motylem i różowymi kwiatami" fetchpriority="high">
+    <span class="butterfly" aria-hidden="true"><i class="flyer"></i></span>
+    <span class="bee" aria-hidden="true"><i class="flyer"></i></span>
   </div>
   <div>
     <p class="label">Powrót do Esencji</p>
@@ -103,7 +105,7 @@
         </div>
         <div class="controls">
           <button class="circle prev" aria-label="Poprzedni etap"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M2 12h19m-7-7 7 7-7 7"/></svg></button>
-          <button class="circle next" aria-label="Następny etap"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M2 12h19m-7-7 7 7-7 7"/></svg></button>
+          <button class="circle next" data-restart="Od początku" aria-label="Następny etap"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M2 12h19m-7-7 7 7-7 7"/></svg></button>
         </div>
       </div>
     </div>
@@ -148,7 +150,7 @@
 </template>
 <template id="gallery"><h2>Galeria</h2></template>
 <section class="intro split inset section">
-  <img src="images/beata.webp" alt="Beata Bartecka z aparatem" loading="lazy">
+  <img src="images/pomiedzy.webp" alt="" loading="lazy">
   <div>
     <h2>Poruszam się w przestrzeni Pomiędzy.</h2>
     <p>Tłumaczę język natury, filozofii i ducha na ludzkie doświadczenie.</p>
@@ -162,7 +164,7 @@
 </main>
 <footer class="wrap">
   <span>© Beata Bartecka</span>
-  <a href="#top">Powrót do Esencji</a>
+  <a class="footer-title" href="#top">Powrót do Esencji</a>
   <a href="#top" class="circle up" aria-label="Wróć na górę"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M2 12h19m-7-7 7 7-7 7"/></svg></a>
 </footer>
 </body>
