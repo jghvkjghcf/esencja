@@ -1,7 +1,7 @@
 // Run with Node. The browser only needs the generated HTML, CSS and site.js.
 import { readFileSync, mkdirSync, writeFileSync } from 'node:fs'
 
-const origin = new URL(process.env.SITE_URL || 'https://beatabartecka.com').origin
+const origin = new URL(process.env.SITE_URL || 'https://esencja.j-szafranski16.workers.dev').origin
 const paragraphs = lines => lines.map(s => `<p>${s}</p>`).join('\n')
 const label = text => `<p class="label">${text}</p>`
 const arrow = `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M2 12h19m-7-7 7 7-7 7"/></svg>`
