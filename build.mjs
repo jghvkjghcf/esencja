@@ -1,6 +1,7 @@
 // Run with Node. The browser only needs the generated HTML, CSS and site.js.
 import { readFileSync, mkdirSync, writeFileSync } from 'node:fs'
 
+const origin = new URL(process.env.SITE_URL || 'https://beatabartecka.com').origin
 const paragraphs = lines => lines.map(s => `<p>${s}</p>`).join('\n')
 const label = text => `<p class="label">${text}</p>`
 const arrow = `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M2 12h19m-7-7 7 7-7 7"/></svg>`
@@ -27,18 +28,38 @@ for (const lang of ['pl', 'en']) {
       ? `<span aria-current="true">${code.toUpperCase()}</span>`
       : `<a hreflang="${code}" lang="${code}" href="${root}${path}index.html">${code.toUpperCase()}</a>`
 
+    const description = isContact ? t.contact[0] : bio ? t.bio[0][2] : t.heading.join(' ') + ' ' + t.subtitle
+    const url = origin + '/' + dir
     const html = `<!doctype html>
 <html lang="${lang}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${title} – Beata Bartecka</title>
-  <meta name="description" content="${isContact ? t.contact[0] : bio ? t.bio[0][2] : t.heading.join(' ') + ' ' + t.subtitle}">
-  <link rel="alternate" hreflang="pl" href="${root}${pl}index.html">
-  <link rel="alternate" hreflang="en" href="${root}${en}index.html">
+  <meta name="description" content="${description}">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="apple-mobile-web-app-title" content="Beata Bartecka">
+  <link rel="canonical" href="${url}">
+  <link rel="alternate" hreflang="pl" href="${origin}/${pl}">
+  <link rel="alternate" hreflang="en" href="${origin}/${en}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Beata Bartecka">
+  <meta property="og:locale" content="${tr('pl_PL','en_GB')}">
+  <meta property="og:url" content="${url}">
+  <meta property="og:title" content="${title} – Beata Bartecka">
+  <meta property="og:description" content="${description}">
+  <meta property="og:image" content="${origin}/images/beata-bartecka.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="${tr('Monogram BB i kolaż Beaty Barteckiej','BB monogram and collage by Beata Bartecka')}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="${origin}/images/beata-bartecka.png">
+  <link rel="manifest" href="${root}site.webmanifest">
+  <link rel="icon" href="${root}favicon.ico" sizes="32x32">
   <link rel="icon" sizes="32x32" href="${root}icon-32.png">
   <link rel="icon" sizes="512x512" href="${root}icon-512.png">
-  <link rel="apple-touch-icon" href="${root}apple-touch-icon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="${root}apple-touch-icon.png">
   <link rel="stylesheet" href="${root}style.css">
   <script defer src="${root}site.js"></script>
 </head>
@@ -79,9 +100,6 @@ function landing(t, photo, about, tr, contactUrl) {
 <section class="hero wrap">
   <div class="collage">
     ${photo('esencja',tr('Twarz z muszlą, motylem i różowymi kwiatami','A face with a shell, a butterfly and pink blossoms'),true)}
-    <svg class="shell-light" viewBox="0 0 880 1324" aria-hidden="true">
-      <path pathLength="100" d="M398 573 C326 547 271 526 284 466 C292 419 351 422 348 457 C347 480 311 479 314 459 C316 448 331 451 327 459 L323 458"/>
-    </svg>
     <span class="leaf tip" aria-hidden="true"></span>
     <span class="leaf upper" aria-hidden="true"></span>
     <span class="leaf lower" aria-hidden="true"></span>

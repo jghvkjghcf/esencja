@@ -348,7 +348,7 @@ footer .up { justify-self: end }
 }
 
 /* The cutouts share their source and proportions with the collage. */
-.collage span, .shell-light { display: none }
+.collage span { display: none }
 .collage .butterfly { left: 20.4545%; top: .7553%; width: 18.75%; height: 13.2175% }
 .collage .bee { left: 0; top: 36.2538%; width: 13.6364%; height: 9.4411% }
 .butterfly {
@@ -376,19 +376,6 @@ footer .up { justify-self: end }
 @media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
   .hero { container-type: inline-size }
   .collage span { display: block }
-  .shell-light {
-    display: block; position: absolute; inset: 0; width: 100%; pointer-events: none;
-    fill: none; stroke: #fff3cc; stroke-width: 5; stroke-linecap: round;
-  }
-  .shell-light path {
-    stroke-dasharray: 21 101; filter: drop-shadow(0 0 5px #ffae73);
-    animation: trace-shell 9s 2.8s ease-in-out infinite backwards;
-  }
-  @keyframes trace-shell {
-    0% { stroke-dashoffset: 21; opacity: 0 }
-    10%, 29% { opacity: .95 }
-    42%, 100% { stroke-dashoffset: -100; opacity: 0 }
-  }
   .collage .leaf { inset: 0 }
   .leaf::after {
     content: ''; position: absolute; inset: 0;
@@ -515,4 +502,100 @@ input:focus, textarea:focus { outline: none; border-color: var(--green); box-sha
 #thanks-copy { max-width: 20em; margin-inline: auto; text-align: center; text-wrap: balance }
 @media (prefers-reduced-motion: no-preference) {
   .thanks:not([hidden]) { animation: appear .5s ease-out }
+}
+
+/* Phones and portrait tablets */
+@media (max-width: 899px) {
+  :root { --gap: clamp(44px, 9vw, 72px); --header: 88px; -webkit-text-size-adjust: 100% }
+  body { font-size: clamp(19px, 3vw, 22px); overflow-wrap: anywhere }
+  .wrap { width: 90% }
+  .inset { width: min(87%, 620px) }
+  .split { grid-template-columns: minmax(0, 1fr); gap: 30px }
+  .label { font-size: 11px; letter-spacing: .16em; margin-bottom: 20px }
+  .brand { font-size: 18px; gap: .55em }
+  nav { gap: 22px; font-size: 18px }
+  nav a, .languages span { display: grid; align-items: center; min-height: 44px }
+  .languages { gap: 0; padding-left: 12px; font-size: 12px }
+  .languages > * { min-width: 44px; text-align: center }
+  .hero { min-height: auto; grid-template-columns: 1fr; grid-template-rows: auto auto;
+    gap: 24px; text-align: center; padding: 10px 0 var(--gap) }
+  .collage { left: 0; width: min(65%, 26svh, 300px); min-width: 150px }
+  .hero .label { justify-content: center; margin-bottom: 16px; gap: 1em }
+  .hero .label::before, .hero .label::after { content: ''; width: 2.4em; height: 1px; background: var(--gold) }
+  .hero h1 { font-size: min(8.25vw, 52px); line-height: 1.07 }
+  .hero h1 + p { font-size: clamp(18px, 4.7vw, 23px); margin: 16px auto 0; text-align: center; text-wrap: balance }
+  .invite { margin: 22px auto 0; gap: 12px; text-align: left; max-width: 100% }
+  .circle { width: 44px; flex-shrink: 0 }
+  .essence h2, .bio .section h2, .returning-intro h2, .daily h2, h2 { font-size: clamp(34px, 8.6vw, 48px) }
+  .bio h1, #kontakt h1 { font-size: clamp(39px, 10vw, 55px) }
+  .lead { font-size: 1.32em }
+  .spiral-content { padding-block: 36px var(--gap) }
+  .spiral-content h2 { margin-bottom: 24px }
+  .interactive .wheel { width: min(100%, clamp(270px, 42svh, 370px)) }
+  .wheel button { min-width: 44px; font-size: 17px }
+  .wheel button:last-child { width: 26%; font-size: clamp(16px, 5vw, 22px) }
+  .interactive h3, h3 { font-size: clamp(30px, 7.6vw, 40px) }
+  .reading { min-width: 0 }
+  .interactive .reading { display: flex; flex-direction: column }
+  .interactive .controls { order: -1; margin: 0 0 20px }
+  .interactive .stages { grid-template-columns: minmax(0,1fr) }
+  .wonder { height: clamp(440px, 72svh, 780px) }
+  .wonder h2 { width: 85%; margin: 0 auto 10%; font-size: clamp(36px, 9vw, 60px) }
+  .daily > div:first-child { position: relative; top: auto; padding-bottom: min(75vw, 420px) }
+  .daily > div:first-child::before {
+    inset: auto -6% 0; width: auto; height: min(83vw, 470px);
+    background: url(images/kwiat.webp) center 46% / cover no-repeat;
+    mask-image: radial-gradient(ellipse 55% 50% at 49% 50%, black 36%, #0009 60%, transparent 100%), linear-gradient(90deg, transparent, black 12% 90%, transparent);
+    mask-composite: intersect;
+    filter: saturate(1.25);
+  }
+  .intro img { width: min(100%, 420px); margin: auto }
+  .intro p { font-size: 1.1em }
+  .invitation { display: block; padding-block: var(--gap) }
+  .invitation div { max-width: none }
+  .invitation .link { margin-top: 24px }
+  .invitation p, .signature p:not(.label), .bio .continuation > p { font-size: 1.4em }
+  .bio aside, .opening img { position: static }
+  .bio aside img, .opening img { width: min(100%, 430px); max-height: none; margin-inline: auto }
+  .creativity aside { order: 0 }
+  .creativity h2 { margin: 0 }
+  .sequence { grid-template-columns: repeat(3, 1fr) }
+  .qualities li { grid-template-columns: minmax(0,1fr) 2em minmax(0,1fr); gap: .32em; line-height: 1.25 }
+  .qualities ul { font-size: clamp(17px, 4.6vw, 21px) }
+  .returning-intro p { max-width: none }
+  .returning-intro { padding: 0 0 24px }
+  .continuation { padding-top: 0 }
+  #kontakt { padding-block: var(--gap) }
+  #kontakt h1 { margin-bottom: .65em }
+  address { margin-top: 24px }
+  .message, form { grid-template-columns: minmax(0, 1fr) }
+  input, textarea { font-size: 19px; min-height: 44px }
+  footer { grid-template-columns: 1fr auto; gap: 6px; padding-block: 24px; font-size: 10px }
+  .footer-title { grid-area: 1 / 1; font-size: 22px }
+  footer .up { grid-area: 1 / 2 / 3 }
+}
+@media (max-width: 639px) {
+  header { flex-direction: column; height: auto; padding-top: 14px; gap: 5px }
+  nav { justify-content: space-between; width: 100%; gap: 8px; border-block: var(--hairline) }
+  .languages { border: 0; padding: 0 }
+  .hero { padding-top: 18px }
+  #kontakt { border-top: 0 }
+}
+
+@media (max-width: 639px) and (max-height: 700px) {
+  header { padding-top: 7px; gap: 2px }
+  .hero { padding-top: 9px; gap: 12px }
+  .collage { width: 23svh; min-width: 120px }
+  .hero .label { margin-bottom: 10px }
+  .hero h1 + p, .invite { margin-top: 12px }
+  .invite { font-size: 17px }
+}
+@media (min-width: 640px) and (max-width: 899px) and (orientation: landscape) {
+  .hero { grid-template-columns: 39% 61%; gap: 0; min-height: calc(100svh - var(--header)) }
+  .collage { width: min(84%, 45svh) }
+  .hero h1 { font-size: 4.65vw }
+  .hero h1 + p { font-size: 19px }
+  .interactive .split { grid-template-columns: 44% 1fr; gap: 22px }
+  .interactive .controls { gap: 10px }
+  .restart::after { font-size: 17px }
 }
