@@ -79,6 +79,12 @@ function landing(t, photo, about, tr, contactUrl) {
 <section class="hero wrap">
   <div class="collage">
     ${photo('esencja',tr('Twarz z muszlą, motylem i różowymi kwiatami','A face with a shell, a butterfly and pink blossoms'),true)}
+    <svg class="shell-light" viewBox="0 0 880 1324" aria-hidden="true">
+      <path pathLength="100" d="M398 573 C326 547 271 526 284 466 C292 419 351 422 348 457 C347 480 311 479 314 459 C316 448 331 451 327 459 L323 458"/>
+    </svg>
+    <span class="leaf tip" aria-hidden="true"></span>
+    <span class="leaf upper" aria-hidden="true"></span>
+    <span class="leaf lower" aria-hidden="true"></span>
     <span class="butterfly" aria-hidden="true"><i class="flyer"></i></span>
     <span class="bee" aria-hidden="true"><i class="flyer"></i></span>
   </div>
@@ -89,11 +95,10 @@ function landing(t, photo, about, tr, contactUrl) {
     <a class="invite" href="#esencja"><span class="circle down">${arrow}</span>${t.invite}</a>
   </div>
 </section>
-<section id="esencja" class="essence inset section">
-  ${label(question)}
-  <h2>${intro}</h2>
-  <div class="split">
-    ${photo('las', tr('Kobieta w zwiewnej sukni wśród drzew','A woman in a flowing dress among trees'))}
+<section id="esencja" class="essence section">
+  <div class="inset">
+    ${label(question)}
+    <h2>${intro}</h2>
     <div>${paragraphs(body)}<p class="lead"><em>${motto}</em></p></div>
   </div>
 </section>
@@ -107,7 +112,6 @@ ${spiral(t, tr)}
     ${label(daily)}
     <h2><em>${study}</em></h2>
     ${paragraphs(lines)}
-    ${photo('kwiat')}
   </div>
   <div>
     ${label(practice)}
@@ -141,34 +145,13 @@ ${spiral(t, tr)}
 
 function spiral(t, tr) {
   const essence = tr('Esencja', 'Essence')
-  // Each turn of the shell has 24 chambers and shrinks to 64% of its radius.
-  const chambers = Array.from({length: 63}, (_, i) =>
-    `<use href="#chamber" transform="rotate(${i * 15}) scale(${(.64 ** (i / 24)).toFixed(4)})"/>`
-  ).join('')
   return `<section class="spiral" id="spirala">
   <div class="spiral-content inset">
     ${label(t.spiral[0])}
     <h2>${t.spiral[1]}</h2>
     <div class="split">
       <div class="wheel">
-        <svg viewBox="0 0 400 400" fill="none" aria-hidden="true">
-          <defs>
-            <linearGradient id="pearl" x1="0" x2="1" y1="0" y2=".16">
-              <stop stop-color="#d79c85" stop-opacity=".42"/>
-              <stop offset=".45" stop-color="#f6e1ca" stop-opacity=".16"/>
-              <stop offset="1" stop-color="#d4ae6e" stop-opacity=".4"/>
-            </linearGradient>
-            <g id="chamber" stroke="#b48b50">
-              <path d="M0 -150 Q19 -149 38.1 -142.2 C5 -126 39 -102 24.4 -91 Q12 -95 0 -96 C21 -102 -18 -134 0 -150Z" fill="url(#pearl)" stroke-width=".65"/>
-              <path d="M0 -150 C-18 -134 21 -102 0 -96" stroke-width="1.25"/>
-              <path d="M5 -150 C-12 -133 23 -102 3 -96 M13 -149 C-4 -132 27 -102 8 -95 M24 -147 C3 -130 32 -102 15 -94" stroke-width=".55" opacity=".62"/>
-            </g>
-          </defs>
-          <circle cx="200" cy="200" r="174" stroke="#d5c4a4" stroke-width=".8"/>
-          <g class="shell">
-            <g transform="translate(200 200) rotate(-35)">${chambers}</g>
-          </g>
-        </svg>
+        <div class="orbit" aria-hidden="true"><div class="shell"></div></div>
         ${t.stages.map(([n, topic],i)=>`<button style="--step:${i}" aria-label="${i===6 ? essence : n+' '+topic}">${i===6 ? essence : n}</button>`).join('\n')}
       </div>
       <div class="reading">
@@ -249,7 +232,7 @@ function biography(t, photo, contactUrl, contact, tr) {
     <aside><h2>${path}</h2>${photo('beata',tr('Beata Bartecka z aparatem','Beata Bartecka with her camera'))}</aside>
     <div>${paragraphs(story)}</div>
   </section>
-  <section class="split section creativity">
+  <section id="creativity" class="split section creativity">
     <aside><h2><em>${creativity}</em></h2></aside>
     <div>${paragraphs(art)}</div>
   </section>
@@ -264,7 +247,6 @@ function biography(t, photo, contactUrl, contact, tr) {
       return `<li><span>${left}</span> <span>${join}</span> <span>${right}</span></li>`
     }).join('\n')}</ul>
     <p><em>${qualities.at(-1)}</em></p>
-    ${photo('konik')}
   </section>
   <section class="split section">
     <aside><h2>${compose}</h2>${photo('portret','Beata Bartecka')}</aside>
@@ -273,9 +255,15 @@ function biography(t, photo, contactUrl, contact, tr) {
       ${paragraphs(work)}
     </div>
   </section>
-  <section class="split section">
-    <aside><h2><em>${essence}</em></h2></aside>
-    <div>${paragraphs(returning)}</div>
+  <section id="powrot" class="returning">
+    <div class="returning-intro">
+      <h2><em>${essence}</em></h2>
+      ${paragraphs(returning.slice(0,3))}
+    </div>
+    <div class="split continuation">
+      <p>${returning[3]}</p>
+      <div>${paragraphs(returning.slice(4))}</div>
+    </div>
   </section>
   <div class="signature">
     ${paragraphs(signature.slice(0,2))}${signature[2]}<br>

@@ -17,9 +17,9 @@ if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-
   }, { rootMargin: '0px 0px 80px' })
 
   const sections = document.querySelectorAll(`
-    .essence > .label, .essence h2, .essence .split > *,
-    .interactive .wheel svg, .wonder > *, .daily > div, .intro > *, .invitation > *,
-    .bio .section.split > *, .qualities, .sequence, .signature
+    .essence .inset > *,
+    .orbit, .wonder > *, .daily > div, .intro > *, .invitation > *,
+    .bio .section.split:not(.creativity) > *, .creativity aside, .qualities, .sequence, .signature
   `)
   for (const section of sections) {
     section.classList.add(section.getBoundingClientRect().top >= innerHeight ? 'waiting' : 'arrive')
